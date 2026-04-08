@@ -7,7 +7,7 @@ import java.util.ArrayList;
 /**
  * Classe permettant d'accéder aux commandes stockées dans une base de données Mariadb
  */
-public class CommandesMariadb implements CommandesInterface, Closeable {
+public class CommandesRepoMariadb implements CommandesRepoInterface, Closeable {
 
     /**
      * Accès à la base de données (session)
@@ -20,7 +20,7 @@ public class CommandesMariadb implements CommandesInterface, Closeable {
      * @param user chaîne de caractères contenant l'identifiant de connexion à la base de données
      * @param pwd chaîne de caractères contenant le mot de passe à utiliser
      */
-    public CommandesMariadb(String infoConnection, String user, String pwd) throws java.sql.SQLException, java.lang.ClassNotFoundException {
+    public CommandesRepoMariadb(String infoConnection, String user, String pwd) throws java.sql.SQLException, java.lang.ClassNotFoundException {
         Class.forName("org.mariadb.jdbc.Driver");
         dbConnection = DriverManager.getConnection(infoConnection, user, pwd);
     }
@@ -71,7 +71,7 @@ public class CommandesMariadb implements CommandesInterface, Closeable {
     }
 
     @Override
-    public ArrayList<Commandes> getAllCommandess() {
+    public ArrayList<Commandes> getAllCommandes() {
         ArrayList<Commandes> listCommandess = new ArrayList<>();
 
         String query = "SELECT * FROM commandes";

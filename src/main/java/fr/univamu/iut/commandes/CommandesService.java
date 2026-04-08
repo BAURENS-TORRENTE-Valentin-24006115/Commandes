@@ -13,14 +13,14 @@ public class CommandesService {
     /**
      * Référentiel d'accès aux données des commandes
      */
-    protected CommandesInterface CommandesRepo;
+    protected CommandesRepoInterface commandesRepo;
 
     /**
      * Constructeur permettant d'injecter l'accès aux données
-     * @param CommandesRepo objet implémentant l'interface d'accès aux données
+     * @param commandesRepo objet implémentant l'interface d'accès aux données
      */
-    public CommandesService(CommandesInterface CommandesRepo) {
-        this.CommandesRepo = CommandesRepo;
+    public CommandesService(CommandesRepoInterface commandesRepo) {
+        this.commandesRepo = commandesRepo;
     }
 
     /**
@@ -29,7 +29,7 @@ public class CommandesService {
      * @return une chaîne JSON contenant toutes les commandes
      */
     public String getAllCommandessJSON() {
-        ArrayList<Commandes> allCommandess = CommandesRepo.getAllCommandess();
+        ArrayList<Commandes> allCommandess = commandesRepo.getAllCommandes();
 
         String result = null;
         try (Jsonb jsonb = JsonbBuilder.create()) {
@@ -49,7 +49,7 @@ public class CommandesService {
      */
     public String getCommandesJSON(int id) {
         String result = null;
-        Commandes myCommandes = CommandesRepo.getCommandes(id);
+        Commandes myCommandes = commandesRepo.getCommandes(id);
 
         if (myCommandes != null) {
             try (Jsonb jsonb = JsonbBuilder.create()) {
@@ -68,7 +68,7 @@ public class CommandesService {
      * @return true si la création a réussi, false sinon
      */
     public boolean createCommandes(Commandes commande) {
-        return CommandesRepo.createCommandes(commande);
+        return commandesRepo.createCommandes(commande);
     }
 
     /**
@@ -79,7 +79,7 @@ public class CommandesService {
      * @return true si la mise à jour a réussi, false sinon
      */
     public boolean updateCommandes(int id, Commandes commande) {
-        return CommandesRepo.updateCommandes(id, commande);
+        return commandesRepo.updateCommandes(id, commande);
     }
 
     /**
@@ -89,7 +89,7 @@ public class CommandesService {
      * @return true si la suppression a réussi, false sinon
      */
     public boolean deleteCommandes(int id) {
-        return CommandesRepo.deleteCommandes(id);
+        return commandesRepo.deleteCommandes(id);
     }
 
     /**
@@ -99,7 +99,7 @@ public class CommandesService {
      * @return une chaîne JSON contenant les lignes de la commande
      */
     public String getLignesCommandeJSON(int commande_id) {
-        ArrayList<LignesCommande> lignes = CommandesRepo.getLignesCommande(commande_id);
+        ArrayList<LignesCommande> lignes = commandesRepo.getLignesCommande(commande_id);
 
         String result = null;
         try (Jsonb jsonb = JsonbBuilder.create()) {
@@ -118,7 +118,7 @@ public class CommandesService {
      * @return true si la création a réussi, false sinon
      */
     public boolean createLignesCommande(LignesCommande ligne) {
-        return CommandesRepo.createLignesCommande(ligne);
+        return commandesRepo.createLignesCommande(ligne);
     }
 
     /**
@@ -129,7 +129,7 @@ public class CommandesService {
      * @return true si la mise à jour a réussi, false sinon
      */
     public boolean updateLignesCommande(int id, LignesCommande ligne) {
-        return CommandesRepo.updateLignesCommande(id, ligne);
+        return commandesRepo.updateLignesCommande(id, ligne);
     }
 
     /**
@@ -139,6 +139,6 @@ public class CommandesService {
      * @return true si la suppression a réussi, false sinon
      */
     public boolean deleteLignesCommande(int id) {
-        return CommandesRepo.deleteLignesCommande(id);
+        return commandesRepo.deleteLignesCommande(id);
     }
 }

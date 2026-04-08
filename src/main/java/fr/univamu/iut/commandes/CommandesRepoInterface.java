@@ -2,11 +2,7 @@ package fr.univamu.iut.commandes;
 
 import java.util.ArrayList;
 
-public interface CommandesInterface {
-    /**
-     *  Méthode fermant le dépôt où sont stockées les informations sur les commandes
-     */
-    public void close();
+public interface CommandesRepoInterface {
 
     /**
      * Méthode retournant la commande dont l'id est passé en paramètre
@@ -19,7 +15,7 @@ public interface CommandesInterface {
      * Méthode retournant la liste de toutes les commandes
      * @return une liste d'objets Commandes
      */
-    public ArrayList<Commandes> getAllCommandess();
+    public ArrayList<Commandes> getAllCommandes();
 
     /**
      * Méthode permettant de créer une nouvelle commande

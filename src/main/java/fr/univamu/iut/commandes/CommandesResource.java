@@ -1,7 +1,6 @@
 package fr.univamu.iut.commandes;
 import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.ApplicationScoped;
-import jakarta.inject.Inject;
 import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.Response;
 
@@ -14,36 +13,16 @@ import jakarta.ws.rs.core.Response;
 @ApplicationScoped
 public class CommandesResource {
 
-    /**
-     * Service utilisé pour accéder aux données des commandes et récupérer/modifier leurs informations
-     */
-    @Inject
-    private CommandesInterface commandesRepo;
-
     private CommandesService service;
 
-    /**
-     * Constructeur par défaut
-     */
-    public CommandesResource() {
+    public CommandesResource() {}
+
+    public CommandesResource(CommandesRepoInterface commandesRepo) {
+        this.service = new CommandesService(commandesRepo);
     }
 
-    /**
-     * Initialiser le service après l'injection des dépendances
-     */
-    @PostConstruct
-    public void init() {
-        System.out.println("===== init() called =====");
-        System.out.println("commandesRepo = " + commandesRepo);
-        if (commandesRepo != null) {
-            this.service = new CommandesService(commandesRepo);
-            System.out.println("Service initialized successfully with injected commandesRepo");
-        } else {
-            System.out.println("ERROR: commandesRepo is null! Service will not be properly initialized.");
-            System.out.println("This likely means the @Produces method in CommandesFactory failed to create the CommandesInterface instance.");
-            // Ne pas initialiser le service pour que les erreurs soient claires
-            this.service = null;
-        }
+    public CommandesResource( CommandesService service) {
+        this.service = service;
     }
 
     /**
@@ -53,10 +32,6 @@ public class CommandesResource {
     @GET
     @Produces("application/json")
     public String getAllCommandes() {
-        if (service == null) {
-            System.out.println("ERROR: Service is null in getAllCommandes()");
-            return "{\"error\":\"CommandesInterface was not properly injected. Check database connection.\"}";
-        }
         return service.getAllCommandessJSON();
     }
 
